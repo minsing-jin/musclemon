@@ -1,0 +1,26 @@
+{
+  "name": "@musclemon/desktop",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test": "vitest run",
+    "icons": "node scripts/gen-placeholder-icons.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "happy-dom": "^20.9.0",
+    "typescript": "^5",
+    "vite": "^5",
+    "vitest": "^2.1.9"
+  }
+}

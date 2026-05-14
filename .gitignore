@@ -1,0 +1,15 @@
+node_modules
+dist
+target
+src-tauri/target
+src-tauri/gen
+.DS_Store
+.env*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

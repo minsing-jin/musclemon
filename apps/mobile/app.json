@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Musclemon",
+    "slug": "musclemon",
+    "scheme": "musclemon",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.musclemon.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Musclemon uses the camera on-device to verify your workout reps. Video never leaves your phone.",
+        "NSHealthShareUsageDescription": "Musclemon reads workout summaries from HealthKit to add XP while you are away.",
+        "NSHealthUpdateUsageDescription": "Musclemon can write workout completion markers after verified exercise sessions.",
+        "NSUserNotificationsUsageDescription": "Musclemon sends workout prompts and battle results as notifications.",
+        "UIBackgroundModes": ["remote-notification"]
+      }
+    },
+    "android": {
+      "package": "com.musclemon.mobile",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Musclemon uses the camera on-device to verify your workout reps. Video never leaves your phone."
+        }
+      ]
+    ]
+  }
+}

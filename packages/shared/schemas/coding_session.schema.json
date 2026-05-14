@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "AgentType": {
+      "enum": [
+        "claude_code",
+        "codex_cli"
+      ],
+      "title": "AgentType",
+      "type": "string"
+    },
+    "IdleState": {
+      "enum": [
+        "active",
+        "idle",
+        "ended"
+      ],
+      "title": "IdleState",
+      "type": "string"
+    },
+    "TriggerSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "cumulative_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 3000,
+          "title": "Cumulative Seconds"
+        },
+        "manual_enabled": {
+          "default": true,
+          "title": "Manual Enabled",
+          "type": "boolean"
+        },
+        "no_action_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 600,
+          "title": "No Action Seconds"
+        },
+        "turn_count_threshold": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turn Count Threshold"
+        }
+      },
+      "title": "TriggerSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agent_metadata": {
+      "additionalProperties": {
+        "maxLength": 256,
+        "type": "string"
+      },
+      "maxProperties": 32,
+      "propertyNames": {
+        "maxLength": 256
+      },
+      "title": "Agent Metadata",
+      "type": "object"
+    },
+    "agent_type": {
+      "$ref": "#/$defs/AgentType"
+    },
+    "agent_version": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent Version"
+    },
+    "cumulative_active_seconds": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Cumulative Active Seconds",
+      "type": "integer"
+    },
+    "ended_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ended At"
+    },
+    "host_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Host Id",
+      "type": "string"
+    },
+    "idle_state": {
+      "$ref": "#/$defs/IdleState",
+      "default": "active"
+    },
+    "last_activity_at": {
+      "format": "date-time",
+      "title": "Last Activity At",
+      "type": "string"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "triggers": {
+      "$ref": "#/$defs/TriggerSettings"
+    },
+    "turn_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Turn Count",
+      "type": "integer"
+    },
+    "user_id": {
+      "minLength": 1,
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "user_id",
+    "agent_type",
+    "host_id",
+    "started_at",
+    "last_activity_at"
+  ],
+  "title": "CodingSession",
+  "type": "object"
+}

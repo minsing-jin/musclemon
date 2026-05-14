@@ -1,0 +1,1656 @@
+:root {
+  color: #e6fff4;
+  background: #071a14;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --mm-surface: rgba(5, 22, 17, 0.72);
+  --mm-surface-strong: rgba(8, 30, 23, 0.92);
+  --mm-border: rgba(148, 255, 194, 0.22);
+  --mm-border-strong: rgba(148, 255, 194, 0.45);
+  --mm-accent: #34d399;
+  --mm-accent-soft: #6ee7b7;
+  --mm-accent-dim: rgba(110, 231, 183, 0.32);
+  --mm-text: #e6fff4;
+  --mm-text-muted: #b7f7d6;
+  --mm-text-dim: rgba(183, 247, 214, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: start center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.22), transparent 34rem),
+    linear-gradient(135deg, #071a14 0%, #0d2b22 100%);
+}
+
+#app {
+  width: 100%;
+  display: grid;
+  place-items: start center;
+}
+
+.shell {
+  width: min(100% - 2rem, 22rem);
+  padding: 2rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 1.25rem;
+  background: var(--mm-surface);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
+}
+
+.shell--dashboard {
+  width: min(100% - 2rem, 28rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--mm-accent-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0.75rem 0 0;
+  color: var(--mm-text-muted);
+}
+
+.shell__subtitle {
+  color: var(--mm-text-dim);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.shell__link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--mm-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.shell__link:hover,
+.shell__link:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------------
+   Pet status card
+   --------------------------------------------------------------------------- */
+
+.pet-card {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--mm-border-strong);
+  border-radius: 1rem;
+  background: var(--mm-surface-strong);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pet-card__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pet-card__avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(110, 231, 183, 0.08));
+  border: 1px solid var(--mm-border);
+}
+
+.pet-card__identity {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.pet-card__name {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--mm-text);
+}
+
+.pet-card__meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--mm-text-dim);
+}
+
+.pet-card__section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mm-accent-soft);
+}
+
+/* ---- Evolution stages -------------------------------------------------- */
+
+.pet-card__stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.pet-card__stage-pip {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 0.625rem;
+  border: 1px solid transparent;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+/* Connector line between pips, aligned to the dot row. */
+.pet-card__stage-pip:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.5rem + 0.875rem); /* padding-top + half the dot height */
+  right: -0.25rem;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--mm-border);
+  z-index: 0;
+}
+
+.pet-card__stage-pip.is-unlocked:not(:last-child)::after {
+  background: var(--mm-accent);
+}
+
+.pet-card__stage-dot {
+  position: relative;
+  z-index: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(20, 50, 38, 0.7);
+  border: 1px solid var(--mm-border);
+  color: var(--mm-text-dim);
+}
+
+.pet-card__stage-label {
+  font-size: 0.72rem;
+  color: var(--mm-text-dim);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* Past evolutions: filled accent. */
+.pet-card__stage-pip.is-unlocked .pet-card__stage-dot {
+  background: var(--mm-accent);
+  border-color: var(--mm-accent);
+  color: #04120c;
+}
+
+.pet-card__stage-pip.is-unlocked .pet-card__stage-label {
+  color: var(--mm-text-muted);
+}
+
+/* Current evolution: highlighted ring + brighter label. */
+.pet-card__stage-pip.is-current {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: var(--mm-accent);
+}
+
+.pet-card__stage-pip.is-current .pet-card__stage-dot {
+  background: var(--mm-surface-strong);
+  border-color: var(--mm-accent);
+  color: var(--mm-accent-soft);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.pet-card__stage-pip.is-current .pet-card__stage-label {
+  color: var(--mm-text);
+  font-weight: 600;
+}
+
+/* Future evolutions: dimmed. */
+.pet-card__stage-pip.is-locked .pet-card__stage-dot {
+  opacity: 0.55;
+}
+
+/* ---- XP bar ------------------------------------------------------------ */
+
+.pet-card__xp-row {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.pet-card__xp-bar {
+  position: relative;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: rgba(20, 50, 38, 0.7);
+  overflow: hidden;
+  border: 1px solid var(--mm-border);
+}
+
+.pet-card__xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mm-accent) 0%, var(--mm-accent-soft) 100%);
+  border-radius: inherit;
+  transition: width 280ms ease-out;
+  /* Inline style sets the actual width per-render. */
+  width: 0%;
+}
+
+.pet-card__xp-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mm-text-dim);
+  text-align: right;
+}
+
+/* ---- Stats ------------------------------------------------------------- */
+
+.pet-card__stat-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.pet-card__stat-label {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mm-text-dim);
+  text-align: center;
+}
+
+.pet-card__stat-value {
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--mm-text);
+}
+
+/* Honour reduced-motion preferences for the XP fill animation. */
+@media (prefers-reduced-motion: reduce) {
+  .pet-card__xp-fill {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Workout timer card
+   --------------------------------------------------------------------------- */
+
+.workout-timer-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 1rem;
+  background: var(--mm-surface);
+  display: grid;
+  gap: 1rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* Subtle accent treatment while a workout is in progress so the card
+   reads as the "active" surface on the dashboard. Driven by the
+   `data-status` attribute set by `applyView`. */
+.workout-timer-card[data-status="running"] {
+  border-color: var(--mm-accent);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.workout-timer-card[data-status="paused"] {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.workout-timer-card[data-status="stopped"] {
+  border-color: var(--mm-border-strong);
+}
+
+.workout-timer-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.workout-timer-card__glyph {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.4rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(110, 231, 183, 0.06));
+  border: 1px solid var(--mm-border);
+}
+
+.workout-timer-card__identity {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.workout-timer-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mm-text);
+}
+
+.workout-timer-card__subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mm-text-dim);
+}
+
+.workout-timer-card__display {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--mm-text);
+  padding: 0.5rem 0;
+}
+
+.workout-timer-card__status {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mm-text-dim);
+}
+
+.workout-timer-card__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.workout-timer-card__btn {
+  appearance: none;
+  border: 1px solid var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text);
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  min-width: 5rem;
+}
+
+.workout-timer-card__btn:hover:not(:disabled),
+.workout-timer-card__btn:focus-visible:not(:disabled) {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--mm-accent);
+}
+
+.workout-timer-card__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.workout-timer-card__btn--primary {
+  border-color: var(--mm-accent);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(110, 231, 183, 0.16));
+  color: #04120c;
+}
+
+.workout-timer-card__btn--primary:hover:not(:disabled),
+.workout-timer-card__btn--primary:focus-visible:not(:disabled) {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.5), rgba(110, 231, 183, 0.3));
+  color: #04120c;
+}
+
+.workout-timer-card__btn--ghost {
+  background: transparent;
+}
+
+.workout-timer-card__btn--muted {
+  background: transparent;
+  color: var(--mm-text-dim);
+  border-color: var(--mm-border);
+}
+
+/* Submission feedback panel — Sub-AC 4 of AC 30204.
+   Hidden via the `hidden` HTML attribute when no submission has been
+   attempted; the `data-variant` attribute drives the colour treatment so
+   the same DOM nodes can render submitting / success / error without a
+   re-mount. */
+.workout-timer-card__feedback {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 0.75rem;
+  background: rgba(20, 50, 38, 0.45);
+  text-align: center;
+}
+
+.workout-timer-card__feedback[hidden] {
+  display: none;
+}
+
+.workout-timer-card__feedback[data-variant="info"] {
+  border-color: var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.55);
+}
+
+.workout-timer-card__feedback[data-variant="success"] {
+  border-color: var(--mm-accent);
+  background: linear-gradient(
+    135deg,
+    rgba(52, 211, 153, 0.22),
+    rgba(110, 231, 183, 0.08)
+  );
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.15);
+}
+
+.workout-timer-card__feedback[data-variant="error"] {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(127, 29, 29, 0.22);
+}
+
+.workout-timer-card__feedback-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--mm-text);
+}
+
+.workout-timer-card__feedback[data-variant="success"]
+  .workout-timer-card__feedback-title {
+  color: #ecfdf5;
+}
+
+.workout-timer-card__feedback[data-variant="error"]
+  .workout-timer-card__feedback-title {
+  color: #fecaca;
+}
+
+.workout-timer-card__feedback-detail {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--mm-text-dim);
+  word-wrap: break-word;
+}
+
+.workout-timer-card__feedback-detail[hidden] {
+  display: none;
+}
+
+.workout-timer-card__feedback-retry {
+  justify-self: center;
+  margin-top: 0.25rem;
+  min-width: 4.5rem;
+}
+
+.workout-timer-card__feedback-retry[hidden] {
+  display: none;
+}
+
+/* Visually hidden but available to assistive tech. Mirrors the standard
+   `.sr-only` utility — kept local so the card has no cross-component
+   styling dependency. */
+.workout-timer-card__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Session history list
+   --------------------------------------------------------------------------- */
+
+.session-history {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 1rem;
+  background: var(--mm-surface);
+  display: grid;
+  gap: 1rem;
+}
+
+.session-history__header {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.session-history__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mm-text);
+}
+
+.session-history__subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mm-text-dim);
+}
+
+.session-history__body {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.session-history__placeholder {
+  margin: 0;
+  padding: 0.75rem 0.25rem;
+  font-size: 0.85rem;
+  color: var(--mm-text-dim);
+  text-align: center;
+}
+
+.session-history__error {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 0.625rem;
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.session-history__error-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #fecaca;
+}
+
+.session-history__retry {
+  justify-self: start;
+  appearance: none;
+  border: 1px solid var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text);
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.session-history__retry:hover,
+.session-history__retry:focus-visible {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--mm-accent);
+}
+
+.session-history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.session-history__item {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 0.75rem;
+  background: var(--mm-surface-strong);
+}
+
+.session-history__glyph {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(110, 231, 183, 0.06));
+  border: 1px solid var(--mm-border);
+}
+
+.session-history__identity {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.session-history__label {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mm-text);
+}
+
+.session-history__meta {
+  margin: 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mm-text-dim);
+}
+
+.session-history__trailing {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: end;
+  text-align: right;
+}
+
+.session-history__xp {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--mm-accent-soft);
+}
+
+.session-history__stamp {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--mm-text-dim);
+}
+
+.session-history__badge {
+  display: inline-block;
+  margin-top: 0.15rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background: rgba(20, 50, 38, 0.7);
+  border: 1px solid var(--mm-border);
+  color: var(--mm-text-muted);
+}
+
+.session-history__badge--camera_pose {
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #bfdbfe;
+  background: rgba(30, 64, 175, 0.22);
+}
+
+.session-history__badge--wearable {
+  border-color: rgba(244, 114, 182, 0.5);
+  color: #fbcfe8;
+  background: rgba(157, 23, 77, 0.22);
+}
+
+.session-history__badge--timer {
+  border-color: var(--mm-border-strong);
+  color: var(--mm-text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Shell extras: navigation row used by both the dashboard and friends page.
+   --------------------------------------------------------------------------- */
+
+.shell--friends {
+  width: min(100% - 2rem, 30rem);
+}
+
+.shell__navrow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.shell__navrow--split {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.shell__navrow .shell__link {
+  margin-top: 0;
+}
+
+/* Make `<a>` styled with `.shell__action` look like a button without
+   the default underline. The dashboard reuses this for its
+   "Start a battle" deep-link entry point. */
+a.shell__action {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Friend list
+   --------------------------------------------------------------------------- */
+
+.friends-list,
+.friends-search {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 1rem;
+  background: var(--mm-surface);
+  display: grid;
+  gap: 1rem;
+}
+
+.friends-list__header,
+.friends-search__header {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.friends-list__title,
+.friends-search__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mm-text);
+}
+
+.friends-list__subtitle,
+.friends-search__subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mm-text-dim);
+}
+
+.friends-list__body {
+  display: grid;
+  gap: 1rem;
+}
+
+.friends-list__placeholder,
+.friends-search__placeholder {
+  margin: 0;
+  padding: 0.75rem 0.25rem;
+  font-size: 0.85rem;
+  color: var(--mm-text-dim);
+  text-align: center;
+}
+
+.friends-list__error,
+.friends-search__error {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 0.625rem;
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.friends-list__error-text,
+.friends-search__error-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #fecaca;
+}
+
+.friends-list__retry,
+.friends-search__retry {
+  justify-self: start;
+  appearance: none;
+  border: 1px solid var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text);
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.friends-list__retry:hover,
+.friends-list__retry:focus-visible,
+.friends-search__retry:hover,
+.friends-search__retry:focus-visible {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--mm-accent);
+}
+
+.friends-list__sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.friends-list__subsection {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.friends-list__section-title {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mm-accent-soft);
+}
+
+.friends-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.friends-list__item,
+.friends-search__result {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 0.75rem;
+  background: var(--mm-surface-strong);
+}
+
+.friends-list__avatar,
+.friends-search__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(110, 231, 183, 0.06));
+  border: 1px solid var(--mm-border);
+}
+
+.friends-list__identity,
+.friends-search__identity {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.friends-list__label,
+.friends-search__result-label {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mm-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friends-list__meta,
+.friends-search__result-meta {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--mm-text-dim);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friends-list__trailing {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Presence dot — drives only the visual; the aria-label drives semantics. */
+.friends-list__presence {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  display: inline-block;
+  background: rgba(148, 163, 184, 0.5);
+  box-shadow: 0 0 0 2px rgba(8, 30, 23, 0.92);
+}
+
+.friends-list__presence--online {
+  background: var(--mm-accent);
+  box-shadow:
+    0 0 0 2px rgba(8, 30, 23, 0.92),
+    0 0 0 4px rgba(52, 211, 153, 0.28);
+}
+
+.friends-list__presence--idle {
+  background: #fbbf24;
+}
+
+.friends-list__presence--offline {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Relationship badge for pending rows. */
+.friends-list__badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background: rgba(20, 50, 38, 0.7);
+  border: 1px solid var(--mm-border);
+  color: var(--mm-text-muted);
+}
+
+.friends-list__badge--pending_outgoing {
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #bfdbfe;
+  background: rgba(30, 64, 175, 0.22);
+}
+
+.friends-list__badge--pending_incoming {
+  border-color: rgba(244, 114, 182, 0.5);
+  color: #fbcfe8;
+  background: rgba(157, 23, 77, 0.22);
+}
+
+/* Row actions (Battle / Accept). Shared button reset. */
+.friends-list__action,
+.friends-search__action {
+  appearance: none;
+  border: 1px solid var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text);
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.friends-list__action:hover:not(:disabled),
+.friends-list__action:focus-visible:not(:disabled),
+.friends-search__action:hover:not(:disabled),
+.friends-search__action:focus-visible:not(:disabled) {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--mm-accent);
+}
+
+.friends-list__action:disabled,
+.friends-search__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.friends-list__action--battle {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(110, 231, 183, 0.16));
+  color: #04120c;
+  border-color: var(--mm-accent);
+}
+
+.friends-list__action--battle:hover:not(:disabled),
+.friends-list__action--battle:focus-visible:not(:disabled) {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.48), rgba(110, 231, 183, 0.28));
+  color: #04120c;
+}
+
+.friends-list__action-wrap,
+.friends-search__action-wrap {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: end;
+}
+
+.friends-list__action-status,
+.friends-search__action-status {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--mm-text-dim);
+  text-align: right;
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friends-list__action-status--error,
+.friends-search__action-status--error {
+  color: #fecaca;
+}
+
+.friends-list__action-muted,
+.friends-search__action-muted {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mm-text-dim);
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------------------
+   Friend search
+   --------------------------------------------------------------------------- */
+
+.friends-search__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.friends-search__label {
+  /* Hide visually but keep for screen readers — the placeholder serves
+     as the visible cue, the label is for accessibility. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.friends-search__input {
+  appearance: none;
+  background: rgba(8, 30, 23, 0.92);
+  border: 1px solid var(--mm-border);
+  border-radius: 0.625rem;
+  color: var(--mm-text);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  min-width: 0;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.friends-search__input::placeholder {
+  color: var(--mm-text-dim);
+}
+
+.friends-search__input:focus-visible {
+  outline: none;
+  border-color: var(--mm-accent);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.friends-search__submit {
+  appearance: none;
+  border: 1px solid var(--mm-accent);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(110, 231, 183, 0.16));
+  color: #04120c;
+  padding: 0.55rem 0.95rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.friends-search__submit:hover,
+.friends-search__submit:focus-visible {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.5), rgba(110, 231, 183, 0.3));
+}
+
+.friends-search__body {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.friends-search__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.friends-search__action--add,
+.friends-search__action--accept {
+  background: rgba(20, 50, 38, 0.7);
+}
+
+.friends-search__action--sent {
+  border-color: var(--mm-accent);
+  color: var(--mm-accent-soft);
+  background: rgba(52, 211, 153, 0.12);
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------------------
+   Friends page — top-level actions row + toast
+   --------------------------------------------------------------------------- */
+
+.shell__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.shell__action {
+  appearance: none;
+  border: 1px solid var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text);
+  padding: 0.55rem 0.95rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.shell__action--primary {
+  border-color: var(--mm-accent);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(110, 231, 183, 0.16));
+  color: #04120c;
+}
+
+.shell__action--primary:hover:not(:disabled),
+.shell__action--primary:focus-visible:not(:disabled) {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.5), rgba(110, 231, 183, 0.3));
+}
+
+.shell__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.shell__toast {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--mm-text);
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid var(--mm-accent);
+  border-radius: 0.625rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.shell__toast[hidden] {
+  display: none;
+}
+
+.shell__toast-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.shell__toast-chip {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.4rem;
+  background: rgba(8, 30, 23, 0.55);
+  border: 1px solid var(--mm-border);
+  color: var(--mm-text-muted);
+  white-space: nowrap;
+}
+
+.shell__toast-dismiss {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mm-text-muted);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.shell__toast-dismiss:hover,
+.shell__toast-dismiss:focus-visible {
+  background: rgba(8, 30, 23, 0.5);
+  color: var(--mm-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Battle invitation modal
+   --------------------------------------------------------------------------- */
+
+/* The dialog itself — the native ::backdrop is also styled below. */
+.battle-modal {
+  width: min(100% - 2rem, 28rem);
+  max-height: calc(100vh - 4rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--mm-border-strong);
+  border-radius: 1rem;
+  background: var(--mm-surface-strong);
+  color: var(--mm-text);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Old browsers without :modal will still apply the regular rules. */
+.battle-modal:not([open]) {
+  display: none;
+}
+
+.battle-modal::backdrop {
+  background: radial-gradient(circle at top, rgba(7, 26, 20, 0.78), rgba(0, 0, 0, 0.82));
+  backdrop-filter: blur(2px);
+}
+
+.battle-modal__header {
+  position: relative;
+  padding: 1.5rem 1.5rem 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.battle-modal__eyebrow {
+  margin: 0;
+  color: var(--mm-accent-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.battle-modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--mm-text);
+}
+
+.battle-modal__desc {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--mm-text-dim);
+}
+
+.battle-modal__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--mm-border);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.battle-modal__close:hover,
+.battle-modal__close:focus-visible {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--mm-accent);
+  color: var(--mm-text);
+}
+
+.battle-modal__form {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1rem 1.5rem 1.5rem;
+  max-height: calc(100vh - 4rem - 6rem); /* dialog max - header */
+  overflow-y: auto;
+}
+
+.battle-modal__field {
+  display: grid;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.battle-modal__legend {
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mm-accent-soft);
+}
+
+.battle-modal__helper {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mm-text-dim);
+}
+
+.battle-modal__select-label {
+  font-size: 0.78rem;
+  color: var(--mm-text-muted);
+}
+
+.battle-modal__select {
+  appearance: none;
+  width: 100%;
+  background: rgba(8, 30, 23, 0.92);
+  border: 1px solid var(--mm-border);
+  border-radius: 0.625rem;
+  color: var(--mm-text);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.battle-modal__select:focus-visible {
+  outline: none;
+  border-color: var(--mm-accent);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.battle-modal__friend-summary {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 0.75rem;
+  background: rgba(20, 50, 38, 0.5);
+  min-height: 3.25rem;
+}
+
+.battle-modal__friend-empty {
+  margin: 0;
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+  color: var(--mm-text-dim);
+  text-align: center;
+}
+
+.battle-modal__friend-glyph {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(110, 231, 183, 0.06));
+  border: 1px solid var(--mm-border);
+}
+
+.battle-modal__friend-identity {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.battle-modal__friend-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mm-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.battle-modal__friend-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mm-text-dim);
+}
+
+.battle-modal__empty {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--mm-text-dim);
+  border: 1px dashed var(--mm-border);
+  border-radius: 0.75rem;
+  background: rgba(20, 50, 38, 0.35);
+}
+
+.battle-modal__radio-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.battle-modal__radio {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--mm-border);
+  border-radius: 0.625rem;
+  background: rgba(20, 50, 38, 0.5);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.battle-modal__radio:hover,
+.battle-modal__radio:focus-within {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: var(--mm-accent);
+}
+
+.battle-modal__radio input[type="radio"] {
+  margin: 0.15rem 0 0;
+  accent-color: var(--mm-accent);
+}
+
+.battle-modal__radio-text {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.battle-modal__radio-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mm-text);
+}
+
+.battle-modal__radio-desc {
+  font-size: 0.75rem;
+  color: var(--mm-text-dim);
+}
+
+.battle-modal__textarea {
+  appearance: none;
+  width: 100%;
+  resize: vertical;
+  min-height: 3rem;
+  background: rgba(8, 30, 23, 0.92);
+  border: 1px solid var(--mm-border);
+  border-radius: 0.625rem;
+  color: var(--mm-text);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.battle-modal__textarea:focus-visible {
+  outline: none;
+  border-color: var(--mm-accent);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.battle-modal__counter {
+  margin: 0;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mm-text-dim);
+  text-align: right;
+}
+
+.battle-modal__footer {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.battle-modal__status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: var(--mm-text-dim);
+}
+
+.battle-modal__status--error {
+  color: #fecaca;
+}
+
+.battle-modal__status--success {
+  color: var(--mm-accent-soft);
+  font-weight: 600;
+}
+
+.battle-modal__status--loading {
+  color: var(--mm-text-muted);
+}
+
+/* Subtle border-color cue on the dialog while a phase is active —
+   reinforces the spinner / status text without dominating the layout. */
+.battle-modal--loading {
+  border-color: var(--mm-accent);
+}
+
+.battle-modal--success {
+  border-color: var(--mm-accent);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.6),
+    0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.battle-modal--error {
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+/* Inline spinner used by the submit button while sending. We use a
+   single pseudo-rotate animation keyed to the same border treatment as
+   the other accents so the modal stays visually cohesive. */
+.battle-modal__spinner {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.45rem;
+  border: 2px solid rgba(4, 18, 12, 0.35);
+  border-top-color: #04120c;
+  border-radius: 50%;
+  animation: battle-modal-spin 720ms linear infinite;
+  vertical-align: middle;
+}
+
+.battle-modal__spinner[hidden] {
+  display: none;
+}
+
+@keyframes battle-modal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-modal__spinner {
+    animation: none;
+    /* Replace the spin with a static dotted ring so the cue is still
+       visible for users who opt out of motion. */
+    border-style: dotted;
+  }
+}
+
+.battle-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.battle-modal__btn {
+  appearance: none;
+  border: 1px solid var(--mm-border-strong);
+  background: rgba(20, 50, 38, 0.6);
+  color: var(--mm-text);
+  padding: 0.55rem 0.95rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.battle-modal__btn--ghost:hover,
+.battle-modal__btn--ghost:focus-visible {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: var(--mm-accent);
+}
+
+.battle-modal__btn--primary {
+  border-color: var(--mm-accent);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.34), rgba(110, 231, 183, 0.16));
+  color: #04120c;
+}
+
+.battle-modal__btn--primary:hover:not(:disabled),
+.battle-modal__btn--primary:focus-visible:not(:disabled) {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.5), rgba(110, 231, 183, 0.3));
+}
+
+.battle-modal__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

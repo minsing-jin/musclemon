@@ -1,0 +1,26 @@
+{
+  "name": "musclemon",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api:dev": "cd services/api && .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port ${PORT:-8000}",
+    "api:dev:auto": "cd services/api && PORT=$(python - <<'PY'\nimport socket\nfor port in range(8000, 8021):\n    with socket.socket() as s:\n        if s.connect_ex(('127.0.0.1', port)) != 0:\n            print(port)\n            break\nelse:\n    raise SystemExit('no free port in 8000-8020')\nPY\n) && echo \"Musclemon API port: $PORT\" && .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port $PORT",
+    "api:test": "services/api/.venv/bin/python -m pytest services/api/tests",
+    "mobile:start": "npm --workspace apps/mobile start",
+    "mobile:test": "npm --workspace apps/mobile run test",
+    "mobile:typecheck": "npm --workspace apps/mobile run typecheck",
+    "web:test": "npm --workspace apps/web exec vitest run",
+    "cli:build": "npm --workspace packages/cli-hooks run build",
+    "cli:test": "npm --workspace packages/cli-hooks run test",
+    "desktop:dev": "npm --workspace apps/desktop run tauri:dev",
+    "desktop:build": "npm --workspace apps/desktop run tauri:build",
+    "web:dev": "npm --workspace apps/web run dev",
+    "web:build": "npm --workspace apps/web run build",
+    "web:icons": "npm --workspace apps/web run icons"
+  }
+}

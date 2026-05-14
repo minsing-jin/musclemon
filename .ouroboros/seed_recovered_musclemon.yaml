@@ -1,0 +1,154 @@
+id: seed_cb2b54c41806_recovered
+source_seed_id: seed_cb2b54c41806
+source_interview_id: interview_20260506_083818
+source_execution_session: orch_939d9679abf3
+source_execution_id: exec_3aae8f87a324
+source_lineage_id: lin_seed_cb2b54c41806
+recovered_at: "2026-05-07"
+goal: >
+  Build Musclemon, a production-lite pet companion app/tool that encourages
+  exercise during Claude Code/OpenAI Codex CLI vibe-coding sessions, grants
+  XP/evolution from verified workouts, and supports friend-based asynchronous
+  auto-battles across desktop, web, mobile, backend, and CLI hook integrations.
+task_type: code
+brownfield_context:
+  project_type: greenfield
+  context_references: []
+  existing_patterns:
+    - "FastAPI routers expose dependency override hooks for tests and production wiring."
+    - "Shared TypeScript packages hold deterministic pure functions with Vitest coverage."
+    - "CLI hook adapters normalize Claude Code and Codex CLI events before backend delivery."
+  existing_dependencies:
+    - "FastAPI"
+    - "SQLAlchemy"
+    - "Tauri"
+    - "Next.js"
+    - "Expo"
+    - "Vitest"
+constraints:
+  - Target Claude Code hooks and OpenAI Codex CLI hooks, not VS Code/Cursor extensions.
+  - Use a monorepo with apps/desktop, apps/web, apps/mobile, services/api, packages/shared, and packages/cli-hooks.
+  - Backend is FastAPI with production-lite Postgres persistence contracts and Redis queue/session-cache contracts.
+  - Desktop companion is Tauri and must target macOS, Windows, and Linux.
+  - Web app is a PWA.
+  - Mobile app is Expo/React Native, with iOS HealthKit first and Android fitness integration deferred.
+  - Camera pose estimation is client-side only; raw camera video must never be uploaded or persisted.
+  - Authentication supports GitHub OAuth, Google OAuth, Apple Sign-In, and magic link.
+  - No-action trigger defaults to 10 minutes, cumulative time trigger defaults to 50 minutes, turn-count trigger is optional.
+  - Snooze must support 5 minutes and disable-for-current-session.
+  - Exercise-to-stat mapping is pushup=ATK, plank=DEF, squat=HP, burpee=SPD.
+  - Async battles are deterministic and server-side.
+  - Real-time PvP, payments, subscriptions, and Android Google Fit are outside the current production-lite slice.
+acceptance_criteria:
+  - Claude Code Stop/UserPromptSubmit hooks and Codex CLI hooks capture active sessions, turns, and idle/no-action state.
+  - A desktop menu bar companion shows pet status and sends exercise prompts when no-action threshold is reached.
+  - User can snooze prompts for 5 minutes or disable prompts for the current session.
+  - Web PWA provides dashboard, matching, timer verification, and camera pose verification.
+  - Expo mobile app provides camera pose verification, iOS HealthKit XP sync, and push notifications.
+  - User can authenticate with GitHub, Google, Apple, or magic link.
+  - User can invite and accept friends.
+  - User can verify 10 pushups using camera pose estimation with count accuracy within plus or minus 2 reps.
+  - Workout verification updates XP within 5 seconds.
+  - Pet evolves immediately with animation when cumulative XP reaches the configured threshold.
+  - Exercise type updates mapped pet stats correctly.
+  - Friend pet auto-matching runs from backend using stat-based asynchronous matching.
+  - Server-side deterministic battle simulator returns a result within 30 seconds of matching.
+  - Battle results are delivered through desktop push, mobile push, next CLI session statusline, and web dashboard.
+  - Next Claude Code or Codex CLI session displays evolved pet state and latest battle result in terminal statusline.
+  - HealthKit workout data on iOS can automatically add XP while user is away.
+  - Tier 1 pet sprites show at least one 1-to-2 stage evolution in the demo.
+  - Backend persists users, pets, workouts, friends, matches, battles, and notifications in Postgres and uses Redis for queues/session cache.
+  - Camera video is not uploaded or persisted to the backend.
+ontology_schema:
+  name: MusclemonDomain
+  description: >
+    Domain model for a cross-platform exercise-driven pet companion integrated
+    with AI coding CLI sessions, workout verification, pet progression, social
+    matching, and asynchronous battles.
+  fields:
+    - name: user
+      type: object
+      description: Authenticated account with OAuth or magic-link identity and notification preferences.
+      required: true
+    - name: coding_session
+      type: object
+      description: Claude Code or Codex CLI session with turns, idle/no-action state, cumulative time, and prompt suppression state.
+      required: true
+    - name: workout_verification
+      type: object
+      description: Timer, camera-pose, or wearable-backed verified exercise event that awards XP without uploading raw camera media.
+      required: true
+    - name: pet
+      type: object
+      description: User-owned companion with XP, level, evolution stage, sprite asset, and exercise-derived battle stats.
+      required: true
+    - name: friendship
+      type: object
+      description: Invite, accept, and list relationship model used for friend matching.
+      required: true
+    - name: battle
+      type: object
+      description: Deterministic server-side asynchronous battle between friend pets with notification fan-out.
+      required: true
+    - name: notification
+      type: object
+      description: Delivery record for desktop, mobile, web dashboard, and CLI statusline surfaces.
+      required: true
+    - name: storage
+      type: object
+      description: Postgres table contracts, Redis key contracts, and privacy invariants.
+      required: true
+evaluation_principles:
+  - name: EndToEndDemoCompleteness
+    description: CLI hook trigger, desktop prompt, workout verification, XP/evolution, matching, battle, and multi-surface result display work as one demo loop.
+    weight: 0.28
+  - name: CrossSurfaceParity
+    description: Desktop, web, mobile, backend, and CLI hooks expose consistent pet, workout, friend, and battle state.
+    weight: 0.2
+  - name: PrivacyPreservation
+    description: Camera verification stays client-side and backend schemas reject raw media upload.
+    weight: 0.16
+  - name: DeterminismAndLatency
+    description: XP updates and deterministic battles satisfy the 5-second and 30-second acceptance thresholds by design.
+    weight: 0.14
+  - name: ProductionLiteContracts
+    description: Auth, persistence, Redis queue/cache contracts, and notification delivery are explicit enough to replace in-memory/demo adapters.
+    weight: 0.14
+  - name: AssetAndEvolutionDemo
+    description: Tier 1 pet sprite and 1-to-2 stage evolution are visible in the demo path.
+    weight: 0.08
+exit_conditions:
+  - name: FullVerticalSlicePass
+    description: All 19 recovered acceptance criteria are mechanically and semantically satisfied.
+    criteria: All app builds/tests pass and demo contracts cover CLI, desktop, web, mobile, backend, and privacy surfaces.
+  - name: OrchestrationBlockedProceedDirect
+    description: Ouroboros MCP remains blocked by Claude SDK despite Codex config.
+    criteria: Continue direct Codex implementation while tracking seed, lineage, and handoff files locally.
+  - name: PrivacyStop
+    description: Any backend endpoint accepts or persists raw camera media.
+    criteria: Reject release until camera media upload/persistence path is removed.
+verification:
+  recovered_from:
+    - "~/.ouroboros/data/interview_interview_20260506_083818.json"
+    - "~/.ouroboros/data/checkpoints/checkpoint_orch_939d9679abf3.json"
+    - "~/.ouroboros/ouroboros.db"
+  latest_direct_checks:
+    - "npm --workspace packages/cli-hooks run test"
+    - "npm --workspace packages/cli-hooks run build"
+    - "npm --workspace apps/desktop run test"
+    - "npm --workspace apps/web exec vitest run"
+    - "npm run web:build"
+    - "npm --workspace apps/mobile run typecheck"
+    - "npm --workspace apps/mobile run test"
+    - "services/api/.venv/bin/python -m pytest services/api/tests"
+metadata:
+  seed_id: seed_cb2b54c41806_recovered
+  source_seed_id: seed_cb2b54c41806
+  version: 1.0.0-recovered
+  created_at: "2026-05-07T20:00:00+09:00"
+  ambiguity_score: 0.085
+  interview_id: interview_20260506_083818
+  parent_seed_id: seed_cb2b54c41806
+  notes: >
+    Reconstructed because the original seed YAML was not present in local
+    seed/worktree paths and MCP seed generation still invoked Claude Agent SDK.
