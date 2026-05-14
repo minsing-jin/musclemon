@@ -1,0 +1,206 @@
+:root {
+  color: #e6fff4;
+  background: transparent;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  /* The host window is borderless (decorations:false) so the body is
+     the popover surface — the gradient gives the tray dropdown its
+     menu-bar look without an OS title bar. */
+  background:
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.18), transparent 18rem),
+    linear-gradient(160deg, #071a14 0%, #0d2b22 100%);
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: block;
+}
+
+/* ---- Popover shell -------------------------------------------------- */
+
+.popover {
+  width: 100%;
+  min-height: 100vh;
+  padding: 1rem 1.1rem 1.15rem;
+  border-top: 2px solid rgba(110, 231, 183, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Stage tints. The popover takes a `data-stage` attribute that mirrors
+   the EvolutionStage union. Each stage gets a different accent so a
+   glance at the popover communicates progression. */
+.popover[data-stage="hatchling"] {
+  --accent: #6ee7b7;
+  --accent-strong: #22c55e;
+}
+.popover[data-stage="trainee"] {
+  --accent: #5eead4;
+  --accent-strong: #14b8a6;
+}
+.popover[data-stage="champion"] {
+  --accent: #fcd34d;
+  --accent-strong: #f59e0b;
+}
+.popover[data-stage="unknown"] {
+  --accent: #94a3b8;
+  --accent-strong: #475569;
+}
+
+.popover__eyebrow {
+  margin: 0;
+  color: var(--accent, #6ee7b7);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.popover__name {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: #e6fff4;
+}
+
+.popover__species {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--accent, #6ee7b7);
+  text-transform: capitalize;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Stats grid ----------------------------------------------------- */
+
+.popover__stats {
+  margin: 0.35rem 0 0.15rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.popover__stat {
+  margin: 0;
+  padding: 0.4rem 0.4rem;
+  border: 1px solid rgba(148, 255, 194, 0.18);
+  border-radius: 0.5rem;
+  background: rgba(34, 197, 94, 0.08);
+  text-align: center;
+}
+
+.popover__stat dt {
+  font-size: 0.6rem;
+  color: var(--accent, #6ee7b7);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0;
+}
+
+.popover__stat dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e6fff4;
+}
+
+/* ---- XP bar --------------------------------------------------------- */
+
+.popover__xp-bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(148, 255, 194, 0.14);
+  overflow: hidden;
+}
+
+.popover__xp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-strong, #22c55e), var(--accent, #6ee7b7));
+  transition: width 240ms ease-out;
+}
+
+.popover__xp-caption {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #b7f7d6;
+  text-align: right;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Snooze controls (Sub-AC 3d) ---------------------------------------- */
+
+.popover__snooze-controls {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+}
+
+.popover__btn {
+  flex: 1;
+  padding: 0.38rem 0.5rem;
+  border: 1px solid rgba(148, 255, 194, 0.28);
+  border-radius: 0.45rem;
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--accent, #6ee7b7);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.popover__btn:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(148, 255, 194, 0.5);
+}
+
+.popover__btn:active {
+  background: rgba(34, 197, 94, 0.3);
+}
+
+.popover__btn--disable {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.28);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.popover__btn--disable:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(252, 165, 165, 0.5);
+}
+
+.popover__snooze-status {
+  margin: 0;
+  font-size: 0.68rem;
+  color: #fcd34d;
+  letter-spacing: 0.02em;
+  min-height: 1em;
+}
+
+.popover__snooze-status[data-status="disabled"] {
+  color: #fca5a5;
+}
+
+.popover__snooze-status[data-status="idle"] {
+  color: transparent; /* invisible but preserves layout height */
+}

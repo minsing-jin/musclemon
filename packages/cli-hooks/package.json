@@ -1,0 +1,25 @@
+{
+  "name": "@musclemon/cli-hooks",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "bin": {
+    "musclemon-claude-stop": "./dist/bin/claude-stop.mjs",
+    "musclemon-claude-prompt-submit": "./dist/bin/claude-prompt-submit.mjs",
+    "musclemon-codex-stop": "./dist/bin/codex-stop.mjs",
+    "musclemon-codex-prompt-submit": "./dist/bin/codex-prompt-submit.mjs",
+    "musclemon-codex-session-start": "./dist/bin/codex-session-start.mjs",
+    "musclemon-codex-notify": "./dist/bin/codex-notify.mjs",
+    "musclemon-codex-install": "./dist/bin/codex-install.mjs",
+    "musclemon-statusline": "./dist/bin/statusline.mjs"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"const fs = require('node:fs'); fs.mkdirSync('dist/bin', { recursive: true }); for (const name of ['claude-stop.mjs', 'claude-prompt-submit.mjs', 'codex-stop.mjs', 'codex-prompt-submit.mjs', 'codex-notify.mjs', 'codex-install.mjs', 'codex-session-start.mjs', 'statusline.mjs']) { fs.copyFileSync('src/bin/' + name, 'dist/bin/' + name); fs.chmodSync('dist/bin/' + name, 0o755); }\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^2.1.9"
+  }
+}
